@@ -89,8 +89,9 @@ src/
 ├── layouts/       BaseLayout.astro（Bootstrap CDN・ナビ・フッター）, GameLayout.astro
 ├── lib/
 │   ├── storage/   LocalStorage.ts（LocalStorageAdapter）
-│   └── utils/     dice.ts（乱数・ぞろ目判定・確率計算）
-├── pages/         index.astro, about.astro, games/index.astro, games/[slug].astro
+│   ├── utils/     dice.ts（乱数・ぞろ目判定・確率計算）
+│   └── site.ts    サイト名・運営者名・問い合わせフォームURLなどの定数
+├── pages/         index.astro, about.astro, privacy.astro, games/index.astro, games/[slug].astro
 └── types/         game.ts（DiceValue, Dice, GameRecord, GameStats, IStorage）
 ```
 
@@ -513,6 +514,25 @@ gh pr status
 
 7ゲームがそれぞれ似た統計カード群を持っている。共通化の目安（3件）は
 とうに超えているため、次にゲームを追加するときに切り出しを検討する。
+
+---
+
+## 計測・メタ情報
+
+`BaseLayout.astro` の `<head>` が、全ページの canonical / OGP / Twitterカードを出力する。
+ゲームページは frontmatter の title / description がそのまま反映される。
+シェア画像は全ページ共通で `public/ogp.png`（1200×630）。sitemap は `@astrojs/sitemap` がビルド時に生成する。
+
+次の2つは環境変数で制御し、**未設定（空）のときはタグ自体を出力しない**。
+本番の値は GitHub の repository variables に同名で登録する（`deploy.yml` が参照）。
+
+| 環境変数 | 出力されるもの |
+|---|---|
+| `PUBLIC_CF_ANALYTICS_TOKEN` | Cloudflare Web Analytics の beacon スクリプト |
+| `PUBLIC_GSC_VERIFICATION` | `google-site-verification` メタタグ |
+
+問い合わせフォームのURLは `src/lib/site.ts` の `CONTACT_FORM_URL`。`null` の間は
+プライバシーポリシーに「準備中」と表示される。仮のURLを入れないこと。
 
 ---
 

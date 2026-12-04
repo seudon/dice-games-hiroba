@@ -1,0 +1,110 @@
+---
+// src/pages/privacy.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE, OPERATOR_NAME, CONTACT_FORM_URL } from '../lib/site';
+
+const baseUrl = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="プライバシーポリシー"
+  description="サイコロゲーム広場の運営者情報、アクセス解析・広告・ゲーム記録の取り扱い、お問い合わせ先について"
+>
+  <div class="card">
+    <div class="card-body">
+      <h1 class="display-5 text-center fw-bold mb-4">プライバシーポリシー</h1>
+
+      <p class="text-dark mb-4">
+        {SITE_TITLE}（以下「当サイト」）における、利用者の情報の取り扱いについて説明します。
+      </p>
+
+      <hr>
+
+      <!-- 運営者 -->
+      <div class="mb-4">
+        <h2 class="h3 fw-bold mb-3">運営者について</h2>
+        <p class="text-dark mb-0">
+          当サイトは、個人（{OPERATOR_NAME}）が趣味で運営しているサイトです。
+        </p>
+      </div>
+
+      <hr>
+
+      <!-- アクセス解析 -->
+      <div class="mb-4">
+        <h2 class="h3 fw-bold mb-3">アクセス解析について</h2>
+        <p class="text-dark mb-2">
+          当サイトでは、サイトの利用状況を把握するために Cloudflare Web Analytics を使用しています。
+        </p>
+        <p class="text-dark mb-0">
+          Cloudflare Web Analytics は Cookie を使用せず、個人を特定しない形で、
+          閲覧されたページや参照元などの情報を集計します。
+        </p>
+      </div>
+
+      <hr>
+
+      <!-- 広告 -->
+      <div class="mb-4">
+        <h2 class="h3 fw-bold mb-3">広告について</h2>
+        <p class="text-dark mb-2">
+          現在、当サイトに広告は掲載していません。将来的に、忍者AdMax などの広告配信サービスを利用して
+          広告を掲載する予定があります。
+        </p>
+        <p class="text-dark mb-0">
+          広告を掲載した場合、広告配信事業者が Cookie などを使用して、利用者の興味に応じた広告を
+          表示することがあります。掲載を開始するときに、このページの内容を実際の状況に合わせて更新します。
+        </p>
+      </div>
+
+      <hr>
+
+      <!-- ゲーム記録 -->
+      <div class="mb-4">
+        <h2 class="h3 fw-bold mb-3">ゲーム記録の保存について</h2>
+        <p class="text-dark mb-2">
+          ゲームの記録や統計は、お使いのブラウザの LocalStorage にだけ保存されます。
+          当サイトのサーバーへ送信されることはありません。
+        </p>
+        <p class="text-dark mb-0">
+          ブラウザのサイトデータを消去すると、保存された記録も削除されます。
+        </p>
+      </div>
+
+      <hr>
+
+      <!-- 問い合わせ -->
+      <div class="mb-4">
+        <h2 class="h3 fw-bold mb-3">お問い合わせ</h2>
+        {CONTACT_FORM_URL ? (
+          <p class="text-dark mb-0">
+            当サイトに関するお問い合わせは、
+            <a href={CONTACT_FORM_URL} target="_blank" rel="noopener noreferrer">お問い合わせフォーム</a>
+            からお願いします。
+          </p>
+        ) : (
+          <p class="text-dark mb-0">
+            お問い合わせフォームは準備中です。公開までしばらくお待ちください。
+          </p>
+        )}
+      </div>
+
+      <hr>
+
+      <!-- 改定 -->
+      <div class="mb-4">
+        <h2 class="h3 fw-bold mb-3">このポリシーの変更</h2>
+        <p class="text-dark mb-2">
+          このポリシーの内容は、必要に応じて予告なく変更することがあります。変更後の内容は、このページに掲載します。
+        </p>
+        <p class="text-dark mb-0">制定日: 2026年12月4日</p>
+      </div>
+
+      <div class="text-center pt-3 border-top">
+        <a href={baseUrl || '/'} class="btn btn-primary">
+          ← ホームに戻る
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

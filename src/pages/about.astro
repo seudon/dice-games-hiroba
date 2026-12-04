@@ -1,6 +1,7 @@
 ---
 // src/pages/about.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { OPERATOR_NAME } from '../lib/site';
 
 const baseUrl = import.meta.env.BASE_URL;
 ---
@@ -117,16 +118,30 @@ const baseUrl = import.meta.env.BASE_URL;
 
       <hr>
 
+      <!-- 運営者情報 -->
+      <div class="mb-4">
+        <h2 class="h3 fw-bold mb-3">運営者情報</h2>
+        <p class="text-dark mb-2">
+          サイコロゲーム広場は、個人（{OPERATOR_NAME}）が趣味で運営しているサイトです。
+        </p>
+        <p class="text-dark mb-0">
+          お問い合わせ先と、アクセス解析・広告・ゲーム記録の取り扱いは
+          <a href={`${baseUrl}/privacy/`}>プライバシーポリシー</a>にまとめています。
+        </p>
+      </div>
+
+      <hr>
+
       <!-- プライバシーについて -->
       <div class="mb-4">
         <h2 class="h3 fw-bold mb-3">プライバシーについて</h2>
         <div class="alert alert-info">
           <p class="text-dark mb-2">
-            このサイトでは、ゲーム記録をあなたのブラウザのLocalStorageに保存します。
-            サーバーにデータを送信することはなく、すべてのデータはあなたのデバイスに保存されます。
+            ゲーム記録はあなたのブラウザのLocalStorageにだけ保存され、サーバーには送信されません。
+            ブラウザのサイトデータを消去すると、保存された記録も削除されますのでご注意ください。
           </p>
           <p class="text-dark mb-0">
-            ブラウザのキャッシュをクリアすると、保存された記録も削除されますのでご注意ください。
+            詳しくは<a href={`${baseUrl}/privacy/`}>プライバシーポリシー</a>をご覧ください。
           </p>
         </div>
       </div>
