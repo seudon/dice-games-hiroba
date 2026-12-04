@@ -1,18 +1,35 @@
 ---
 // src/layouts/BaseLayout.astro
+import { SITE_TITLE, DEFAULT_DESCRIPTION, OGP_IMAGE } from '../lib/site';
+
 interface Props {
   title: string;
   description?: string;
+  /** og:type。トップと固定ページは website、ゲームページは article */
+  ogType?: 'website' | 'article';
 }
 
 const {
   title,
-  description = 'サイコロゲームのルール、記録表、ブラウザゲームを提供するサイト'
+  description = DEFAULT_DESCRIPTION,
+  ogType = 'website',
 } = Astro.props;
 
-const siteTitle = 'サイコロゲーム広場';
+const siteTitle = SITE_TITLE;
 const fullTitle = `${title} | ${siteTitle}`;
 const baseUrl = import.meta.env.BASE_URL;
+
+// 標準URLとシェア画像は絶対URLで出す。Astro.url.pathname は base を含む。
+// トップページだけ pathname の末尾に / が付かないため、sitemap のURLと揃うよう補う
+const canonicalPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonicalUrl = new URL(canonicalPath, Astro.site).href;
+const ogImageUrl = new URL(`${baseUrl}/${OGP_IMAGE.path}`, Astro.site).href;
+
+// どちらも任意。未設定（空文字を含む）のときは対応するタグを出力しない
+const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN?.trim() || undefined;
+const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION?.trim() || undefined;
 ---
 
 <!DOCTYPE html>
@@ -22,8 +39,37 @@ const baseUrl = import.meta.env.BASE_URL;
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content={description}>
   <title>{fullTitle}</title>
+  <link rel="canonical" href={canonicalUrl}>
+  <link rel="sitemap" href={`${baseUrl}/sitemap-index.xml`}>
+
+  <!-- OGP / Twitterカード -->
+  <meta property="og:site_name" content={siteTitle}>
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content={ogType}>
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonicalUrl}>
+  <meta property="og:image" content={ogImageUrl}>
+  <meta property="og:image:width" content={String(OGP_IMAGE.width)}>
+  <meta property="og:image:height" content={String(OGP_IMAGE.height)}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={fullTitle}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImageUrl}>
+
+  {gscVerification && <meta name="google-site-verification" content={gscVerification}>}
   <link rel="icon" type="image/svg+xml" href={`${baseUrl}/favicon.svg`}>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  {/* Cloudflare Web Analytics。トークン未設定ならスクリプトごと出力しない */}
+  {cfAnalyticsToken && (
+    <script
+      is:inline
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+    ></script>
+  )}
 </head>
 <body class="bg-light">
   <!-- Navbar -->
@@ -59,6 +105,11 @@ const baseUrl = import.meta.env.BASE_URL;
     <div class="container">
       <p class="fw-bold mb-1">サイコロゲーム広場</p>
       <p class="text-dark mb-1">子供から高齢者まで楽しめるサイコロゲーム集</p>
+      <p class="mb-1">
+        <a href={`${baseUrl}/about/`}>このサイトについて</a>
+        <span class="text-dark mx-1">|</span>
+        <a href={`${baseUrl}/privacy/`}>プライバシーポリシー</a>
+      </p>
       <p class="text-dark">&copy; 2025 サイコロゲーム広場. All rights reserved.</p>
     </div>
   </footer>
